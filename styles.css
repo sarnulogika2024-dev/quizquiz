@@ -1,0 +1,386 @@
+/* Cкопіюй код з минулого уроку */
+
+/* Базові налаштування */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+#quiz-screen{
+    
+}
+.hide{
+    display:none;
+    
+}
+.correct{
+    background-color:green;
+    border:1px solid black;
+}
+.wrong{
+    background-color: red;
+    border:1px solid black;
+}
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Unbounded:wght@500;700&display=swap");
+
+:root {
+  --void: #05060f;
+  --deep: #0c0f26;
+  --nebula: #7a5cff;
+  --ion: #4de1ff;
+  --aurora: #ff6fb5;
+  --starlight: #eef1ff;
+  --muted: #9aa3d4;
+  --good: #4dffb0;
+  --bad: #ff5c7a;
+  --glass: rgba(20, 24, 58, 0.55);
+  --edge: rgba(130, 150, 255, 0.28);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: var(--starlight);
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(122, 92, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 90% 85%, rgba(255, 111, 181, 0.22), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 50% 120%, rgba(77, 225, 255, 0.18), transparent 70%),
+    var(--void);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ---------- Stars ---------- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50% 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 22% 68%, #cfe0ff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 48% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 61% 18%, #cfe0ff, transparent),
+    radial-gradient(1.5px 1.5px at 74% 55%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 38%, #fff, transparent),
+    radial-gradient(1px 1px at 94% 80%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 14% 92%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 50%, #fff, transparent);
+  background-size: 480px 480px;
+  animation: drift 120s linear infinite;
+  opacity: 0.8;
+}
+
+body::after {
+  background-image:
+    radial-gradient(2px 2px at 12% 25%, #fff, transparent),
+    radial-gradient(2px 2px at 40% 72%, var(--ion), transparent),
+    radial-gradient(2px 2px at 68% 40%, #fff, transparent),
+    radial-gradient(2px 2px at 85% 15%, var(--aurora), transparent),
+    radial-gradient(2px 2px at 28% 52%, #fff, transparent);
+  background-size: 700px 700px;
+  animation: drift 200s linear infinite, twinkle 4s ease-in-out infinite;
+}
+
+@keyframes drift {
+  to { transform: translateY(480px); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ---------- Card ---------- */
+.app-container {
+  width: min(520px, 100%);
+  padding: 2px;
+  border-radius: 28px;
+  background: linear-gradient(140deg, var(--nebula), transparent 35%, transparent 65%, var(--ion));
+  box-shadow: 0 0 60px rgba(122, 92, 255, 0.25), 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.screen {
+  position: relative;
+  padding: 36px 32px 40px;
+  border-radius: 26px;
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  text-align: center;
+  animation: warp-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.hide { display: none !important; }
+
+@keyframes warp-in {
+  from { opacity: 0; transform: scale(0.92) translateY(18px); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* ---------- Typography ---------- */
+h2 {
+  font-family: "Unbounded", "Space Grotesk", sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+#start-screen h2 {
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  margin: 150px 0 28px;
+  background: linear-gradient(100deg, var(--starlight) 20%, var(--ion) 55%, var(--aurora));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+#question-text {
+  font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+  font-weight: 500;
+  margin: 24px 0 26px;
+  text-align: left;
+}
+
+#result-screen h2 {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  margin-bottom: 18px;
+}
+
+.result-text {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* ---------- Planet on start screen ---------- */
+#start-screen::before,
+#start-screen::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 38px;
+  translate: -50% 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+#start-screen::before {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 35%),
+    radial-gradient(circle at 70% 75%, rgba(5, 6, 15, 0.75), transparent 60%),
+    linear-gradient(160deg, var(--aurora), var(--nebula));
+  box-shadow: 0 0 40px rgba(122, 92, 255, 0.7), 0 0 90px rgba(255, 111, 181, 0.35);
+}
+
+#start-screen::after {
+  width: 190px;
+  height: 190px;
+  top: -10px;
+  border-radius: 50%;
+  border: 3px solid rgba(77, 225, 255, 0.55);
+  box-shadow: 0 0 18px rgba(77, 225, 255, 0.5), inset 0 0 18px rgba(77, 225, 255, 0.3);
+  transform: rotateX(76deg) rotateZ(-18deg);
+  transform-style: preserve-3d;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% { translate: -50% 0; }
+  50% { translate: -50% -12px; }
+}
+
+/* ---------- Header: timer and score ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#timer,
+#score-display {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--edge);
+  background: rgba(10, 13, 40, 0.6);
+}
+
+#timer { color: var(--ion); }
+#score-display { color: var(--aurora); }
+
+/* JS: add .timer-low when 5 seconds or fewer remain */
+#timer.timer-low {
+  color: var(--bad);
+  border-color: var(--bad);
+  animation: alarm 0.8s ease-in-out infinite;
+}
+
+@keyframes alarm {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 92, 122, 0.6); }
+  50% { box-shadow: 0 0 18px 4px rgba(255, 92, 122, 0.55); }
+}
+
+/* JS: add .bump to #score-display when points are added */
+#score-display.bump { animation: bump 0.4s ease; }
+
+@keyframes bump {
+  50% { transform: scale(1.18); box-shadow: 0 0 20px rgba(255, 111, 181, 0.6); }
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--starlight);
+  border: none;
+  outline: none;
+}
+
+#start-btn,
+#restart-btn {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 44px;
+  border-radius: 999px;
+  font-family: "Unbounded", sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  background: linear-gradient(110deg, var(--nebula), var(--aurora));
+  box-shadow: 0 0 28px rgba(122, 92, 255, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#start-btn::after,
+#restart-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  translate: -120% 0;
+  transition: translate 0.7s ease;
+}
+
+#start-btn:hover,
+#restart-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 44px rgba(255, 111, 181, 0.65);
+}
+
+#start-btn:hover::after,
+#restart-btn:hover::after { translate: 120% 0; }
+
+#start-btn:active,
+#restart-btn:active { transform: scale(0.97); }
+
+/* ---------- Answers ---------- */
+#answers-container {
+  display: grid;
+  gap: 12px;
+}
+
+#answers-container button,
+.answer-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 1rem;
+  background: rgba(14, 18, 52, 0.7);
+  border: 1px solid var(--edge);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  animation: answer-in 0.5s ease both;
+}
+
+#answers-container button:nth-child(2) { animation-delay: 0.08s; }
+#answers-container button:nth-child(3) { animation-delay: 0.16s; }
+#answers-container button:nth-child(4) { animation-delay: 0.24s; }
+
+@keyframes answer-in {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+#answers-container button:hover:not(:disabled),
+.answer-btn:hover:not(:disabled) {
+  transform: translateX(6px);
+  border-color: var(--ion);
+  background: rgba(77, 225, 255, 0.1);
+  box-shadow: 0 0 22px rgba(77, 225, 255, 0.3);
+}
+
+
+#answers-container button.correct,
+.answer-btn.correct {
+  border-color: var(--good);
+  background: rgba(77, 255, 176, 0.14);
+  box-shadow: 0 0 26px rgba(77, 255, 176, 0.45);
+  animation: pulse-good 0.6s ease;
+}
+
+#answers-container button.wrong,
+.answer-btn.wrong {
+  border-color: var(--bad);
+  background: rgba(255, 92, 122, 0.14);
+  box-shadow: 0 0 26px rgba(255, 92, 122, 0.4);
+  animation: shake 0.45s ease;
+}
+
+#answers-container button:disabled { cursor: default; }
+
+@keyframes pulse-good {
+  40% { transform: scale(1.04); }
+}
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+
+button:focus-visible {
+  outline: 2px solid var(--ion);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .screen { padding: 28px 20px 32px; }
+  .header { flex-direction: column; align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
